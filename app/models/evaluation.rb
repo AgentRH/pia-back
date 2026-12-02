@@ -4,8 +4,15 @@ class Evaluation < ApplicationRecord
   validates :reference_to, presence: true
   attr_accessor :evaluation_infos
 
-  after_create :email_for_evaluation! if ENV['ENABLE_AUTHENTICATION'].present?
-  after_update :email_for_validation! if ENV['ENABLE_AUTHENTICATION'].present?
+  # AgentRH : les emails de circuit (évaluation, validation) partaient à chaque
+  # question et à chaque mesure évaluée, soit des dizaines par analyse.
+  # Ils sont coupés par défaut. Seuls restent les emails de compte
+  # (invitation, code d'activation, réinitialisation du mot de passe).
+  # Pour les réactiver sur une instance : WORKFLOW_EMAILS=true
+  WORKFLOW_EMAILS = ENV['ENABLE_AUTHENTICATION'].present? && ENV['WORKFLOW_EMAILS'].to_s.downcase == 'true'
+
+  after_create :email_for_evaluation! if WORKFLOW_EMAILS
+  after_update :email_for_validation! if WORKFLOW_EMAILS
 
   after_initialize :overwrite_to_safety_values
 

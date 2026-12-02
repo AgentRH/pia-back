@@ -16,6 +16,7 @@ La CNIL n'est ni l'éditeur ni le garant de cette version.
 | Nom d'hôte par défaut fourni par Render | `config/initializers/default_url_options.rb` |
 | Initialisation automatique d'une instance | `lib/tasks/agentrh.rake` |
 | Emails réécrits en français (invitation, nouveau code, évaluation, validation), avec bouton vers le site | `app/mailers/`, `app/views/user_mailer/`, `app/views/layouts/mailer.*` |
+| Emails d'évaluation et de validation coupés par défaut (seuls partent l'invitation, le code d'activation et la réinitialisation du mot de passe) ; réactivables avec `WORKFLOW_EMAILS=true` | `app/models/evaluation.rb` |
 | Déploiement Render | `render.yaml` |
 
 Aucune règle métier ni aucun contrôle d'accès n'a été modifié.
@@ -42,6 +43,7 @@ base Neon. Ne jamais inviter deux clients sur la même instance.
 | `ADMIN_PASSWORD` | 12 caractères minimum, avec majuscule, minuscule, chiffre et caractère spécial |
 | `EMAIL_FROM` | expéditeur des emails, par exemple `conformite@exemple.fr` |
 | `SMTP_ADDRESS`, `SMTP_PORT`, `SMTP_DOMAIN`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_AUTHENTICATION` | réglages du service d'envoi d'emails (`SMTP_AUTHENTICATION` vaut en général `plain`) |
+| `WORKFLOW_EMAILS` | facultatif. `true` réactive les emails envoyés à chaque partie évaluée ou à valider. Absent par défaut : aucun email de circuit |
 
    Ajouter ensuite à la main, dans l'onglet Environment du service, deux variables qui servent
    aux emails : `FRONT_URL` (adresse du site vue par les utilisateurs, sans barre finale, par
